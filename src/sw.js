@@ -1,7 +1,7 @@
 // Word by Word: keeps the reader working with no connection.
 // Pages are fetched fresh when online (falling back to the saved copy offline);
 // other files load from the saved copy at once and refresh in the background.
-const C='wbw-v2';
+const C='wbw-v3';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./sync.js','./firebase-config.js','./vendor/firebase.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
