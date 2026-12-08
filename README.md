@@ -52,7 +52,7 @@ Serve the folder with any static server, for example `python3 -m http.server 800
 
 ## Changing the reader
 
-Edit `src/reader.html`, `src/sw.js` or `sync.js`, then run `python3 src/build.py` to rebuild `index.html` and the offline file. When you change any cached file, bump the cache name in `src/sw.js` (`wbw-v3`) so phones pick up the new version.
+Edit `src/reader.html`, `src/sw.js` or `sync.js`, then run `python3 src/build.py` to rebuild `index.html` and the offline file. When you change any cached file, bump the cache name in `src/sw.js` (`wbw-v4`) so phones pick up the new version.
 
 The Firebase bundle in `vendor/` is built from `src/vendor/firebase-entry.js`:
 
